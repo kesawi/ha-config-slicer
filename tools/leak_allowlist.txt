@@ -1,0 +1,3 @@
+# Known false positives for check.py's secret scan.
+# Format:  <path glob> :: <regex that must match the offending line>
+# Patterns are matched per line, never per line number, so edits above them do not break them.

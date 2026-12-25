@@ -1,0 +1,41 @@
+# Redaction rules applied to every file the refresh writes (see refresh.py).
+#
+# Each rule: name (shown in the report together with file:line, never the value),
+# pattern (Python regex, MULTILINE; add `flags: i` for case-insensitive), replace (re.sub
+# template). Rules run in the order listed against the whole file text. Keep multi-line
+# rules last so reported line numbers stay accurate.
+#
+# Rules are deliberately generic: they describe the SHAPE of a credential line, so no
+# literal secret or personal value ever appears in this file. A rule must be idempotent
+# (it must not match its own output, which always contains <REDACTED>).
+rules:
+  - name: account identifier after NMI
+    pattern: '(\bNMI:[ \t]*)\d{9,11}\b'
+    replace: '\1<REDACTED>'
+
+  - name: embedded JSON login user (escaped quotes inside a quoted string)
+    pattern: '(\\"username\\":\\")[^\\\n]+(\\")'
+    replace: '\1<REDACTED>\2'
+
+  - name: embedded JSON login secret (escaped quotes inside a quoted string)
+    pattern: '(\\"(?:password|passwd|token|api_key|apikey)\\":\\")[^\\\n]+(\\")'
+    replace: '\1<REDACTED>\2'
+
+  - name: user/password pair written in a comment
+    pattern: '(\bCredentials?:[ \t]*)[^\s/<]+/[^\s<]+'
+    replace: '\1<REDACTED>/<REDACTED>'
+
+  - name: commented-out username value
+    # Well-known vendor default names (admin, root, user) are not personal and are left as is;
+    # delete the alternation below to redact those too.
+    pattern: '^([ \t]*#[ \t]*username:[ \t]+)(?!<REDACTED>|(?:admin|root|user)[ \t]*$)[^\s]+[ \t]*$'
+    replace: '\1<REDACTED>'
+
+  - name: secret-valued key (password, token, api key, client secret)
+    # Skips !secret/!include style tags, Jinja templates, empty values and values already redacted.
+    pattern: '^([ \t]*(?:#[ \t]*)?(?:password|passwd|token|access_token|api_key|apikey|client_secret|network_key)[ \t]*:[ \t]+)(?!<REDACTED>|!|["'']?\{\{|["'']?[ \t]*$)[^\n]*\S[ \t]*$'
+    replace: '\1<REDACTED>'
+
+  - name: network key given as a YAML list of numbers
+    pattern: '^([ \t]*network_key:)[ \t]*\n(?:[ \t]+-[ \t]*\d+[ \t]*(?:\n|\Z))+'
+    replace: '\1 <REDACTED>\n'

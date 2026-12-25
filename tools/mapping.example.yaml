@@ -1,0 +1,42 @@
+# Copy to mapping.yaml and edit. Maps items in your HA files to project directories.
+# refresh.py stops and lists anything that is not mapped here.
+version: 1
+
+layout:
+  automations: automations
+  scripts: scripts
+  scenes: scenes
+  templates: templates
+
+# project directory -> automation aliases
+automations:
+  lighting:
+  - Porch light at sunset
+
+# script key -> project directory
+scripts:
+  all_lights_off: lighting
+
+# scene name -> project directory
+scenes:
+  Movie Night: lighting
+
+# FIRST name: in each top-level item of templates.yaml -> project directory
+templates:
+  Average House Temperature: climate
+
+# Whole files copied (redacted) into one place
+files:
+  - {source: configuration.yaml, contains: '^default_config:', project: system, path: configuration.yaml, type: Core config, title: configuration.yaml, notes: ""}
+
+# Used by dashboards.py. key = .storage file name
+dashboards:
+  lovelace.home: {dest: system/dashboards/home.yaml, title: Home, url_path: home}
+dashboard_registry:
+  source: lovelace_dashboards
+  dest: system/dashboards/dashboards.yaml
+  header: "Dashboard registry"
+dashboard_resources:
+  source: lovelace_resources
+  dest: system/dashboards/resources.yaml
+  header: "Lovelace resources"
