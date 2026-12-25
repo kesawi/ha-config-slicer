@@ -54,6 +54,11 @@ entity id per line.
 addresses, MAC addresses, hostnames and email-like strings for you to review. False
 positives go in `leak_allowlist.txt`.
 
+## To use with Claude
+
+To have Claude update Home Assistant and keep the repository in step, see
+[claude.md](claude.md).
+
 ## Files
 
 | File | Purpose |
