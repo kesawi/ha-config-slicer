@@ -22,7 +22,7 @@ make changes for you, see [using Claude](tools/claude.md).
 | File | Purpose |
 |---|---|
 | [README.md](README.md) | This overview |
-| [LICENSE](LICENSE) | MIT licence |
+| [LICENSE](LICENSE) | GNU GPL v3 licence text (v3 or later applies) |
 | [tools/README.md](tools/README.md) | Setup guide and refresh runbook |
 | [tools/claude.md](tools/claude.md) | Optional: using Claude to update Home Assistant and Git |
 | [tools/refresh.py](tools/refresh.py) | Splits your HA files into per-project files and updates READMEs |
@@ -36,4 +36,6 @@ make changes for you, see [using Claude](tools/claude.md).
 
 ## Licence
 
-MIT
+Copyright (C) 2026 kesawi
+
+Released under the [GNU General Public License v3.0](LICENSE) (GPL-3.0-or-later): version 3 or any later version, with no warranty.
