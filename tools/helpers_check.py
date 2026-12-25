@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: GPL-3.0-or-later
 """Compare helper entity ids defined in the repo with the helpers that exist in live HA.
 
     python3 -I tools/helpers_check.py [--repo .] [--live tools/state/live_helpers.txt]

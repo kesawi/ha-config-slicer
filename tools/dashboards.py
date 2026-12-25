@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: GPL-3.0-or-later
 """Convert Lovelace .storage JSON files downloaded from HA into the YAML files under the
 dashboards/ folders of this repo.
 

@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: GPL-3.0-or-later
 """Re-slice the HA files downloaded from production into this repo, in place.
 
     python3 -I tools/refresh.py --src DIR [--repo .] [--states tools/state/automation_states.json]

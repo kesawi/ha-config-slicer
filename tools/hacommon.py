@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
 """Shared helpers for the refresh toolchain (stdlib + PyYAML only).
 
 The other scripts load this file by path (see _load_common in each script) so they keep

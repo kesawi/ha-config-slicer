@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: GPL-3.0-or-later
 """Validation and leak scan. Run before ANY commit; exit status is non-zero on any failure.
 
     python3 -I tools/check.py [--repo .] [--states tools/state/automation_states.json]
